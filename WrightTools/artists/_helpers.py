@@ -549,7 +549,7 @@ def plot_colorbar(
         Tick location. Default is auto.
     extend : {'neither', 'both', 'min', 'max'} (optional)
         If not 'neither', make pointed end(s) for out-of- range values.
-        These are set for a given colormap using the colormap set_under and set_over methods.
+        Colormap end colors are set using the colormap method `with_extremes(over=..., under=...)`.
     extendfrac : {None, 'auto', length, lengths} (optional)
         If set to None, both the minimum and maximum triangular colorbar extensions
         have a length of 5% of the interior colorbar length (this is the default setting).

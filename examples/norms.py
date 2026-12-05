@@ -22,7 +22,7 @@ unsigned_cmap = [
     colormaps["magma_r"],
     colormaps["viridis_r"],
 ][0]
-unsigned_cmap.set_under([0.9, 0.9, 0.9, 1])
+unsigned_cmap.with_extremes(under=([0.9, 0.9, 0.9, 1]))
 
 cyclic_cmap = "twilight"
 

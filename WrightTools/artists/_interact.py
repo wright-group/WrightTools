@@ -111,8 +111,7 @@ def get_channel(data, channel):
 def get_colormap(signed):
     cmap = "signed" if signed else "default"
     cmap = colormaps[cmap]
-    cmap.set_bad([0.75] * 3, 1.0)
-    cmap.set_under([0.75] * 3, 1.0)
+    cmap.with_extremes(bad=([0.75] * 3, 1.0), under=([0.75] * 3, 1.0))
     return cmap
 
 
