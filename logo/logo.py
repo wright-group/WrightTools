@@ -21,7 +21,7 @@ import WrightTools as wt
 here = os.path.abspath(os.path.dirname(__file__))
 
 cmap = wt.artists.colormaps["default"]
-cmap.with_extremes(under=(1,1,1,0))
+cmap.with_extremes(under=(1, 1, 1, 0))
 
 text_effects = [PathEffects.withStroke(linewidth=5, foreground="w")]
 
