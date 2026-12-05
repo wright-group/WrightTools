@@ -266,9 +266,7 @@ def join(
             arr = out[variable_name][:][..., np.newaxis]
             i = np.argmin(np.abs(arr - p), axis=np.argmax(arr.shape))
             # Reshape i, to match with the output shape
-            sh = [1] * i.ndim
-            sh[np.argmax(arr.shape)] = i.size
-            i.shape = sh
+            np.expand_dims(i, (i for i in filter(lambda x: i != np.argmax(arr.shape), i.ndim)))
             new_idx.append(i)
         slice_ = tuple(slice_)
         for variable_name in out.variable_names:
