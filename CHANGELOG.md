@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ## [Unreleased]
 
 ### Changed
+- `Data.moment`: replaced directly changing array shape attr, which is deprecated
 - scipy is imported on an as-needed basis, resulting in faster load times
 
 ### Fixed
