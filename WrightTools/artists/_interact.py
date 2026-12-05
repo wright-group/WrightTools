@@ -299,7 +299,7 @@ def interact2D(
     # create sliders
     sliders = {}
     for axis in filter(lambda a: a not in [xaxis, yaxis], data.axes):
-        if axis.size > np.prod(axis.shape):
+        if axis[:].squeeze().ndim > 1:
             raise NotImplementedError("Cannot use multivariable axis as a slider")
         slider_axes = plt.subplot(gs[~len(sliders), :]).axes
         slider = Slider(
