@@ -1496,8 +1496,7 @@ class Data(Group):
 
                 values = dataset.full.flatten()
                 function = LinearNDInterpolator(pts, values, rescale=True)
-                new = function(out_pts)
-                new.shape = out.shape
+                new = function(out_pts).reshape(out.shape)
                 return new
 
         for v in self.variables:
@@ -2034,7 +2033,7 @@ class Data(Group):
                     # Zero length split
                     continue
                 omask = wt_kit.enforce_mask_shape(omask, var.shape)
-                omask.shape = tuple([s for s, c in zip(omask.shape, cut) if not c])
+                omask = omask.reshape(tuple([s for s, c in zip(omask.shape, cut) if not c]))
                 out_arr = np.full(omask.shape, np.nan)
                 imask = wt_kit.enforce_mask_shape(imask, var.shape)
                 out_arr[omask] = var[:][imask]
@@ -2046,7 +2045,7 @@ class Data(Group):
                     # Zero length split
                     continue
                 omask = wt_kit.enforce_mask_shape(omask, ch.shape)
-                omask.shape = tuple([s for s, c in zip(omask.shape, cut) if not c])
+                omask = omask.reshape(tuple([s for s, c in zip(omask.shape, cut) if not c]))
                 out_arr = np.full(omask.shape, np.nan, dtype=ch.dtype)
                 imask = wt_kit.enforce_mask_shape(imask, ch.shape)
                 out_arr[omask] = ch[:][imask]

@@ -166,7 +166,7 @@ def from_PyCMDS(filepath, name=None, parent=None, verbose=True, *, collapse=True
 def _collapse_read_in(data, headers, axes, arr, signed, index, kind, name, shape):
     values = np.full(np.prod(shape), np.nan)
     values[: len(arr[index])] = arr[index]
-    values.shape = shape
+    values = values.reshape(shape)
     if name == "time":
         for i in range(len(shape)):
             tolerance = 1e-6
@@ -229,7 +229,7 @@ def _collapse_read_in(data, headers, axes, arr, signed, index, kind, name, shape
                 if ax["name"] == name:
                     pointsshape[i] = len(points)
                     break
-            points.shape = pointsshape
+            points = points.reshape(pointsshape)
             points = wt_units.converter(points, headers["axis units"][i], units)
             for i in range(points.ndim):
                 if points.shape[i] == 1:

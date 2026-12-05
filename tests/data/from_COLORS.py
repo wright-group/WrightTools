@@ -25,8 +25,7 @@ def isclose(p, data, **kwargs):
     else:
         arr = np.genfromtxt(p).T
     for key, index in kwargs.items():
-        raw = arr[index]
-        raw.shape = data.shape
+        raw = arr[index].reshape(data.shape)
         assert np.isclose(raw.all(), data[key].full.all())
 
 

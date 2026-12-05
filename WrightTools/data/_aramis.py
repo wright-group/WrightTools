@@ -77,8 +77,7 @@ def from_Aramis(filepath, name=None, parent=None, verbose=True) -> Data:
     ndim = struct.unpack("<h", f.read(2))[0]
     shape = struct.unpack(f"<{'i'*ndim}", f.read(4 * ndim))
     f.seek(2 + 4, 1)  # skip '0xffff', size in bytes
-    arr = np.fromfile(f, "<f4", np.prod(shape))
-    arr.shape = shape
+    arr = np.fromfile(f, "<f4", np.prod(shape)).reshape(shape)
     f.read((asize - arr.size) * 4)
     while f.read(1) == b"\0":
         pass
@@ -113,7 +112,7 @@ def from_Aramis(filepath, name=None, parent=None, verbose=True) -> Data:
                 arr = np.linspace(end[2 * i], end[2 * i + 1], shape[idx[i]])
             sh = [1] * ndim
             sh[idx[i]] = shape[idx[i]]
-            arr.shape = tuple(sh)
+            arr = arr.reshape(tuple(sh))
             data.create_variable(labels[i], arr, units=units[i], label=labels[i])
 
     data.transform(*[labels[i] for i, ix in enumerate(idx) if ix < ndim])
