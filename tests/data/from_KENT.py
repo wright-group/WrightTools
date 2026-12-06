@@ -24,8 +24,7 @@ def isclose(p, data, ignore=[], ss=(slice(None))):
     for i, key in enumerate(["w1", "w2", "wm", "d1", "d2", "signal", "OPA1", "OPA2"]):
         if key in ignore:
             continue
-        raw = arr[i]
-        raw.shape = data.shape
+        raw = arr[i].reshape(data.shape)
         assert np.isclose(raw.all(), data[key].full[ss].all())
 
 

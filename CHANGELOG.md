@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ## [Unreleased]
 
 ### Changed
+- remove deprecated matplotlib colormap functions (set_under and similar)
+- replaced directly changing numpy array shape attr, which is deprecated
 - scipy is imported on an as-needed basis, resulting in faster load times
 - adopted changes from `pint` 0.26.2
 

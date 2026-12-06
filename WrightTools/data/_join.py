@@ -156,7 +156,7 @@ def join(
             values = v["values"]
             shape = [1] * ndim
             shape[i] = values.size
-            values.shape = tuple(shape)
+            values = values.reshape(tuple(shape))
             # **attrs passes the name and units as well
             out.create_variable(values=values, **datas[0][k].attrs)
             i += 1
@@ -264,12 +264,13 @@ def join(
             # Triple subscripting needed because newaxis only applys to numpy array
             # New axis added so that subtracting p will broadcast
             arr = out[variable_name][:][..., np.newaxis]
-            i = np.argmin(np.abs(arr - p), axis=np.argmax(arr.shape))
+            arr_axis = np.argmax(arr.shape)
+            i = np.argmin(np.abs(arr - p), axis=arr_axis)
             # Reshape i, to match with the output shape
             sh = [1] * i.ndim
             sh[np.argmax(arr.shape)] = i.size
-            i.shape = sh
-            new_idx.append(i)
+            # i = i.reshape(sh)
+            new_idx.append(i.reshape(sh))
         slice_ = tuple(slice_)
         for variable_name in out.variable_names:
             if variable_name not in vs.keys():

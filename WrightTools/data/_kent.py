@@ -116,7 +116,7 @@ def from_KENT(
             shape = [1] * ndim
             a = scanned[key]
             shape[i] = a.size
-            a.shape = tuple(shape)
+            a = a.reshape(tuple(shape))
             units = axes[name]["units"]
             label = axes[name]["label"]
             data.create_variable(name=name, values=a, units=units, label=label)
@@ -126,7 +126,7 @@ def from_KENT(
             if not np.isnan(c):
                 shape = [1] * ndim
                 a = np.array([c])
-                a.shape = tuple(shape)
+                a = a.reshape(tuple(shape))
                 units = dic["units"]
                 label = dic["label"]
                 data.create_variable(name=key, values=a, units=units, label=label)

@@ -922,24 +922,20 @@ class Data(Group):
             norm = 1
             if moment > 0:
                 norm = trapezoid(y, x, axis=axis_index)
-                norm = np.array(norm)
-                norm.shape = new_shape
+                norm = np.expand_dims(norm, axis=axis_index)
             if moment > 1:
                 about = trapezoid(x * y, x, axis=axis_index)
-                about = np.array(about)
-                about.shape = new_shape
+                about = np.expand_dims(about, axis=axis_index)
                 about /= norm
             if moment > 2:
                 sigma = trapezoid((x - about) ** 2 * y, x, axis=axis_index)
-                sigma = np.array(sigma)
-                sigma.shape = new_shape
+                sigma = np.expand_dims(sigma, axis=axis_index)
                 sigma /= norm
                 sigma **= 0.5
                 norm *= sigma**moment
 
             values = trapezoid((x - about) ** moment * y, x, axis=axis_index)
-            values = np.array(values)
-            values.shape = new_shape
+            values = np.expand_dims(values, axis=axis_index)
             values /= norm
             if moment == 0:
                 values *= multiplier
@@ -1500,8 +1496,7 @@ class Data(Group):
 
                 values = dataset.full.flatten()
                 function = LinearNDInterpolator(pts, values, rescale=True)
-                new = function(out_pts)
-                new.shape = out.shape
+                new = function(out_pts).reshape(out.shape)
                 return new
 
         for v in self.variables:
@@ -2038,7 +2033,7 @@ class Data(Group):
                     # Zero length split
                     continue
                 omask = wt_kit.enforce_mask_shape(omask, var.shape)
-                omask.shape = tuple([s for s, c in zip(omask.shape, cut) if not c])
+                omask = omask.reshape(tuple([s for s, c in zip(omask.shape, cut) if not c]))
                 out_arr = np.full(omask.shape, np.nan)
                 imask = wt_kit.enforce_mask_shape(imask, var.shape)
                 out_arr[omask] = var[:][imask]
@@ -2050,7 +2045,7 @@ class Data(Group):
                     # Zero length split
                     continue
                 omask = wt_kit.enforce_mask_shape(omask, ch.shape)
-                omask.shape = tuple([s for s, c in zip(omask.shape, cut) if not c])
+                omask = omask.reshape(tuple([s for s, c in zip(omask.shape, cut) if not c]))
                 out_arr = np.full(omask.shape, np.nan, dtype=ch.dtype)
                 imask = wt_kit.enforce_mask_shape(imask, ch.shape)
                 out_arr[omask] = ch[:][imask]

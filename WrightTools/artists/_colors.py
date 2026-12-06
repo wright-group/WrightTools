@@ -440,13 +440,11 @@ colormaps["wright"] = mplcolors.LinearSegmentedColormap.from_list("wright", wrig
 
 # enforce grey as 'bad' value for colormaps
 for cmap in colormaps.values():
-    cmap.set_bad([0.75] * 3, 1)
+    cmap.with_extremes(bad=([0.75] * 3, 1))
 # enforce under and over for default colormap
-colormaps["default"].set_under([0.50] * 3, 1)
-colormaps["default"].set_over("m")
+colormaps["default"].with_extremes(under=([0.50] * 3, 1), over="m")
 # enforce under and over for signed colormap
-colormaps["signed"].set_under("c")
-colormaps["signed"].set_over("m")
+colormaps["signed"].with_extremes(under="c", over="m")
 
 
 # a nice set of line colors
