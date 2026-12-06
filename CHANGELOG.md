@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [3.6.5]
+
 ### Changed
 - remove deprecated matplotlib colormap functions (set_under and similar)
 - replaced directly changing numpy array shape attr, which is deprecated
@@ -16,7 +18,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - `from_solis`: incorporates error handling for unexpected formats of Date and Time metadata, and now accepts (and rounds) fractional seconds if in expected format %a %b %d %H:%M:%S %Y
 - `from_solis`: accepts metadata listed before or after data
 - `from_solis`: fixed bug where x-axis was always guessed to be spectral
-
 
 ## [3.6.4]
 
@@ -487,7 +488,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ### Added
 - initial release
 
-[Unreleased]: https://github.com/wright-group/WrightTools/-/compare/3.6.4...master
+[Unreleased]: https://github.com/wright-group/WrightTools/-/compare/3.6.5...master
+[3.6.5]: https://github.com/wright-group/WrightTools/compare/3.6.4...3.6.5
 [3.6.4]: https://github.com/wright-group/WrightTools/compare/3.6.3...3.6.4
 [3.6.3]: https://github.com/wright-group/WrightTools/compare/3.6.2...3.6.3
 [3.6.2]: https://github.com/wright-group/WrightTools/compare/3.6.1...3.6.2
