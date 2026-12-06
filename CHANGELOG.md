@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - adopted changes from `pint` 0.26.2
 
 ### Fixed
+- `artists.interact2D`: fixed bug where slider axes shapes were not properly validated to be 1D
 - `from_solis`: incorporates error handling for unexpected formats of Date and Time metadata, and now accepts (and rounds) fractional seconds if in expected format %a %b %d %H:%M:%S %Y
 - `from_solis`: accepts metadata listed before or after data
 - `from_solis`: fixed bug where x-axis was always guessed to be spectral

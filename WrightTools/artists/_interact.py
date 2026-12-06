@@ -13,7 +13,6 @@ from ._helpers import create_figure, plot_colorbar, add_sideplot
 from ._base import _order_for_imshow
 from ._colors import colormaps
 from ..exceptions import DimensionalityError
-from .. import kit as wt_kit
 from .. import data as wt_data
 
 __all__ = ["interact2D", "interact2D_fig"]
@@ -81,31 +80,6 @@ def create_local_global_radio(ax, local):
     else:
         radio.set_active(0)
     return radio
-
-
-def get_axes(data, axes):
-    xaxis, yaxis = axes
-    if type(xaxis) in [int, str]:
-        xaxis = wt_kit.get_index(data.axis_names, xaxis)
-        xaxis = data.axes[xaxis]
-    elif type(xaxis) != wt_data.Axis:
-        raise TypeError("invalid xaxis type {0}".format(type(xaxis)))
-    if type(yaxis) in [int, str]:
-        yaxis = wt_kit.get_index(data.axis_names, yaxis)
-        yaxis = data.axes[yaxis]
-    elif type(yaxis) != wt_data.Axis:
-        raise TypeError("invalid xaxis type {0}".format(type(yaxis)))
-    return xaxis, yaxis
-
-
-def get_channel(data, channel):
-    if isinstance(channel, int):
-        channel = data.channels[channel]
-    elif isinstance(channel, str):
-        channel = [ch for ch in data.channels if ch.natural_name == channel][0]
-    elif type(channel) != wt_data.Channel:
-        raise TypeError("invalid channel type {0}".format(type(channel)))
-    return channel
 
 
 def get_colormap(signed):
@@ -244,8 +218,9 @@ def interact2D(
     # avoid changing passed data object
     data = data.copy()
     # unpack
-    channel = get_channel(data, channel)
-    xaxis, yaxis = get_axes(data, [xaxis, yaxis])
+    channel = data.get_channel(channel)
+    xaxis = data.get_axis(xaxis)
+    yaxis = data.get_axis(yaxis)
     data.prune(keep_channels=channel.natural_name, verbose=False)
     cmap = cmap if cmap is not None else get_colormap(channel.signed)
     current_state = SimpleNamespace()
@@ -298,7 +273,7 @@ def interact2D(
     # create sliders
     sliders = {}
     for axis in filter(lambda a: a not in [xaxis, yaxis], data.axes):
-        if axis.size > np.prod(axis.shape):
+        if axis[:].squeeze().ndim > 1:
             raise NotImplementedError("Cannot use multivariable axis as a slider")
         slider_axes = plt.subplot(gs[~len(sliders), :]).axes
         slider = Slider(
