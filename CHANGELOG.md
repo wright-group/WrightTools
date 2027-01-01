@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- `from_Cary` keeps collection times, instrument settings and software versions in each scan’s attributes.
+
 ## [3.6.5]
 
 ### Changed
